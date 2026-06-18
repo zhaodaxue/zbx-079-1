@@ -35,3 +35,21 @@ export const ALERT_LABEL: Record<AlertLevel, string> = {
   urgent: '紧急',
   expired: '已过期',
 };
+
+export const ALERT_LEVEL_PRIORITY: Record<AlertLevel, number> = {
+  expired: 0,
+  urgent: 1,
+  warning: 2,
+  normal: 3,
+};
+
+export interface PickupFormState {
+  quantity: number;
+  volunteerName: string;
+}
+
+export interface PickupSubmitResult {
+  id: number;
+  remainingQuantity: number;
+  isArchived: boolean;
+}
