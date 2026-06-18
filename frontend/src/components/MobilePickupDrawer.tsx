@@ -13,8 +13,10 @@ interface MobilePickupDrawerProps {
 export default function MobilePickupDrawer({ item, open, onClose, onPickup, submitting }: MobilePickupDrawerProps) {
   if (!item) return null;
 
+  const currentItem = item;
+
   async function handlePickup(data: { quantity: number; volunteerName: string }) {
-    await onPickup(item.id, data);
+    await onPickup(currentItem.id, data);
     onClose();
   }
 

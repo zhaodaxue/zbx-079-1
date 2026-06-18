@@ -138,11 +138,28 @@ export default function Dashboard() {
       });
 
       if (result.isArchived) {
-        setPriorityList((prev) => prev.filter((i) => i.id !== itemId));
-        setStats((prev) => ({
-          ...prev,
-          [targetItem.alertLevel]: Math.max(0, prev[targetItem.alertLevel] - 1),
-        }));
+        const newList = priorityList.filter((i) => i.id !== itemId);
+        const newStats = {
+          ...stats,
+          [targetItem.alertLevel]: Math.max(0, stats[targetItem.alertLevel] - 1),
+        };
+
+        const hasMoreAlertItems =
+          newStats.expired + newStats.urgent + newStats.warning > 0;
+
+        if (newList.length === 0 && hasMoreAlertItems) {
+          const fresh = await api.dashboard();
+          setStats({
+            normal: fresh.normal,
+            warning: fresh.warning,
+            urgent: fresh.urgent,
+            expired: fresh.expired,
+          });
+          setPriorityList(fresh.priorityList);
+        } else {
+          setPriorityList(newList);
+          setStats(newStats);
+        }
       } else {
         setPriorityList((prev) =>
           prev.map((i) =>
