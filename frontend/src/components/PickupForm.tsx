@@ -92,7 +92,7 @@ export default function PickupForm({ item, onSubmit, submitting, compact = false
       )}
 
       <div>
-        <label className={`block text-sm font-medium text-gray-700 mb-1.5 ${compact ? 'text-xs' : ''}`}>
+        <label htmlFor={`pickup-qty-${item.id}`} className={`block text-sm font-medium text-gray-700 mb-1.5 ${compact ? 'text-xs' : ''}`}>
           领取数量 <span className="text-red-500">*</span>
         </label>
         <div className="flex items-center gap-2">
@@ -101,16 +101,18 @@ export default function PickupForm({ item, onSubmit, submitting, compact = false
             onClick={() => adjustQty(-1)}
             disabled={submitting || quantity <= 1}
             className="w-9 h-9 rounded-lg border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+            aria-label="减少数量"
           >
             <Minus className="w-4 h-4" />
           </button>
           <input
+            id={`pickup-qty-${item.id}`}
             type="number"
-            min={1}
-            max={item.quantity}
+            min={0}
             value={quantity}
             onChange={(e) => setQuantity(Number(e.target.value))}
             disabled={submitting}
+            aria-label="领取数量"
             className={`input w-24 text-center !px-2 ${errors.quantity ? 'border-red-400' : ''}`}
           />
           <button
@@ -136,15 +138,17 @@ export default function PickupForm({ item, onSubmit, submitting, compact = false
       </div>
 
       <div>
-        <label className={`block text-sm font-medium text-gray-700 mb-1.5 ${compact ? 'text-xs' : ''}`}>
+        <label htmlFor={`pickup-volunteer-${item.id}`} className={`block text-sm font-medium text-gray-700 mb-1.5 ${compact ? 'text-xs' : ''}`}>
           志愿者姓名 <span className="text-red-500">*</span>
         </label>
         <input
+          id={`pickup-volunteer-${item.id}`}
           type="text"
           value={volunteerName}
           onChange={(e) => setVolunteerName(e.target.value)}
           placeholder="请输入志愿者姓名"
           disabled={submitting}
+          aria-label="志愿者姓名"
           className={`input ${errors.volunteerName ? 'border-red-400' : ''}`}
         />
         {errors.volunteerName && <p className="mt-1 text-xs text-red-600">{errors.volunteerName}</p>}

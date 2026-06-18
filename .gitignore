@@ -12,3 +12,4 @@ pnpm-debug.log
 *.tsbuildinfo
 data
 postgres_data
+coverage/
