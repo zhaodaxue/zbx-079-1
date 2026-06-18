@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.trae/
+.env.local
+.DS_Store
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+.vscode
+.idea
+*.tsbuildinfo
+data
+postgres_data
